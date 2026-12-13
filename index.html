@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ludo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main menu -->
+  <section id="menu" class="card">
+    <h1 class="title"><span>L</span><span>U</span><span>D</span><span>O</span></h1>
+    <p>Number of players</p>
+    <div class="row">
+      <button data-players="2">2</button>
+      <button data-players="3">3</button>
+      <button data-players="4">4</button>
+    </div>
+    <ul id="seats"></ul>
+    <p style="opacity:.7;font-size:13px">Click Human / Computer to change who plays each colour</p>
+    <div class="row">
+      <button class="primary" data-action="start">Start Game</button>
+      <button class="secondary" data-action="help">How to Play</button>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section id="help" class="card hidden">
+    <h2>How to Play</h2>
+    <ul>
+      <li>Each player has four tokens that start in their coloured yard.</li>
+      <li>Roll a 6 to move a token out onto your starting square.</li>
+      <li>Tokens race clockwise around the board, then up their own home column.</li>
+      <li>Reaching the centre needs an exact roll.</li>
+      <li>Landing on an opponent sends it back to its yard, except on star and starting squares.</li>
+      <li>A 6, a capture or bringing a token home gives another roll. Three 6s in a row loses the turn.</li>
+      <li>First to bring all four tokens home wins; the rest play on for places.</li>
+      <li><b>Controls:</b> click the dice or press SPACE to roll; click a highlighted token or press 1-4 to move it.</li>
+    </ul>
+    <div class="row"><button class="secondary" data-action="back">Back</button></div>
+  </section>
+
+  <!-- Game -->
+  <section id="game" class="hidden">
+    <canvas id="board" width="750" height="750"></canvas>
+    <aside id="panel">
+      <div class="title"><span>L</span><span>U</span><span>D</span><span>O</span></div>
+      <div id="turn"></div>
+      <div id="dice" title="Roll"></div>
+      <div id="hint"></div>
+      <ul id="players"></ul>
+      <ul id="log"></ul>
+      <div class="row" style="margin:0">
+        <button class="secondary" data-action="help">Help</button>
+        <button data-action="menu">Menu</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Game over -->
+  <section id="over" class="hidden">
+    <div class="card">
+      <h2>Game Over</h2>
+      <ul id="standings"></ul>
+      <div id="winner"></div>
+      <div class="row">
+        <button class="primary" data-action="start">Play Again</button>
+        <button class="secondary" data-action="menu">Main Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="ludo/constants.js"></script>
+  <script src="ludo/Game.js"></script>
+  <script src="ludo/Board.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
