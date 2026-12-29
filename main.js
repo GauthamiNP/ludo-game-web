@@ -162,6 +162,8 @@ $('board').addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (!game || game.players[game.current].cpu) return;
+  // Leave keys alone behind Help, and on a visible focused button (offsetParent is null when hidden).
+  if ($('game').classList.contains('hidden') || e.target.closest('button')?.offsetParent) return;
   if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); rollDice(); }
   if (e.key >= '1' && e.key <= '4') moveToken(+e.key - 1);
 });

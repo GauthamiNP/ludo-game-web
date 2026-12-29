@@ -94,15 +94,22 @@ class Board {
         out.push({ p, t, gx, gy, x: gx * s, y: gy * s, r: s * (pr >= FINISH ? 0.2 : 0.36) });
       });
     });
-    out.forEach(a => {
-      if (a.r < s * 0.3) return;
-      const same = out.filter(b => b.r >= s * 0.3 && b.gx === a.gx && b.gy === a.gy);
-      if (same.length > 1) {
-        const i = same.indexOf(a), off = s * 0.2;
-        a.x += (i % 2 ? 1 : -1) * off;
-        a.y += (i < 2 ? -1 : 1) * off;
-        a.r = s * 0.24;
-      }
+    // Group first, then move: tokens on one square go into a small grid (2x2, 3x3 or 4x4).
+    const squares = new Map();
+    out.filter(a => a.r >= s * 0.3).forEach(a => {
+      const key = a.gx + ',' + a.gy;
+      if (!squares.has(key)) squares.set(key, []);
+      squares.get(key).push(a);
+    });
+    squares.forEach(same => {
+      if (same.length < 2) return;
+      const cols = Math.ceil(Math.sqrt(same.length)), rows = Math.ceil(same.length / cols);
+      const step = (s * 0.8) / cols;
+      same.forEach((a, i) => {
+        a.x += (i % cols - (cols - 1) / 2) * step;
+        a.y += (Math.floor(i / cols) - (rows - 1) / 2) * step;
+        a.r = (s * 0.48) / cols;
+      });
     });
     return out;
   }
@@ -120,9 +127,11 @@ class Board {
     }
   }
 
-  // Which highlighted token (if any) is under the point?
+  // Nearest highlighted token to the point, with a margin so small screens are easy to tap.
   hit(game, mx, my, movable) {
-    return this.layout(game, null).find(tk => tk.p === game.current && movable.includes(tk.t) &&
-      Math.hypot(mx - tk.x, my - tk.y) <= tk.r * 1.4);
+    const dist = tk => Math.hypot(mx - tk.x, my - tk.y);
+    return this.layout(game, null)
+      .filter(tk => tk.p === game.current && movable.includes(tk.t) && dist(tk) <= this.cell * 0.7)
+      .sort((a, b) => dist(a) - dist(b))[0];
   }
 }
