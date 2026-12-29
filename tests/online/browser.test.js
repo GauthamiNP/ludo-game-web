@@ -20,7 +20,8 @@ const errors = [];
   // Each session is a separate browser profile, so a separate player.
   async function session(who, { configured = true, ...opts } = {}) {
     const ctx = await browser.newContext(opts);
-    if (configured) await ctx.route('**/firebase-config.js', r => r.fulfill({ contentType: 'text/javascript', body: CONFIG }));
+    // Never the real project: the emulator settings, or none.
+    await ctx.route('**/firebase-config.js', r => r.fulfill({ contentType: 'text/javascript', body: configured ? CONFIG : 'window.FIREBASE_CONFIG = null;' }));
     const page = await ctx.newPage();
     page.setDefaultTimeout(15000);
     page.on('pageerror', e => errors.push(`${who}: ${e.stack}`));

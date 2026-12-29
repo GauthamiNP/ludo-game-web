@@ -54,7 +54,7 @@ click **Let the computer play** on that player's turn; the seat is handed back w
 ### Setting up Firebase (free Spark plan)
 
 Online play uses Firebase Realtime Database and Anonymous sign-in. The free **Spark** plan is
-enough: do not upgrade to Blaze or add a payment method. The button stays hidden until step 5 is done.
+enough: do not upgrade to Blaze or add a payment method. In a fork, use your own project; the button is hidden while `firebase-config.js` is `null`.
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com/). Google Analytics is not needed.
 2. **Databases & Storage > Realtime Database > Create database**: pick a location and **Locked mode**.
@@ -128,7 +128,7 @@ index.html          Page layout: menu, help, game and game-over screens
 style.css           Styling
 main.js             Turn flow, animation, screens and input
 online.js           Online rooms: lobby, syncing and reconnection
-firebase-config.js  Firebase web app settings (online play is off while empty)
+firebase-config.js  Firebase web app settings (null switches online play off)
 database.rules.json Security rules for the Realtime Database
 firebase.json       Local Firebase emulator settings, for the tests
 ludo/
