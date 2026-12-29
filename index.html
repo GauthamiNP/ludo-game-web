@@ -22,6 +22,41 @@
       <button class="primary" data-action="start">Start Game</button>
       <button class="secondary" data-action="help">How to Play</button>
     </div>
+    <button class="online hidden" data-online="open">Play Online with Friends</button>
+  </section>
+
+  <!-- Online rooms -->
+  <section id="online" class="card hidden">
+    <h2>Play Online</h2>
+    <div id="entry">
+      <label>Your name <input id="online-name" maxlength="16" autocomplete="nickname" placeholder="Player"></label>
+      <label>Room code <input id="online-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"></label>
+      <div class="row">
+        <button class="primary" data-online="join">Join Room</button>
+        <button class="secondary" data-online="create">Create Private Room</button>
+      </div>
+      <button data-online="close">Back</button>
+    </div>
+    <div id="lobby" class="hidden">
+      <p>Room code <b id="room-code"></b></p>
+      <label>Invitation link <input id="invite" readonly></label>
+      <div class="row">
+        <button class="secondary" data-online="copy">Copy Link</button>
+        <button class="secondary" id="share" data-online="share">Share</button>
+      </div>
+      <div class="row" id="room-size">
+        <button data-size="2">2</button>
+        <button data-size="3">3</button>
+        <button data-size="4">4</button>
+      </div>
+      <ul id="room-seats"></ul>
+      <p id="lobby-hint"></p>
+      <div class="row">
+        <button class="primary" id="lobby-start" data-online="start">Start Game</button>
+        <button data-online="leave">Leave Room</button>
+      </div>
+    </div>
+    <p id="online-message" role="status"></p>
   </section>
 
   <!-- Rules -->
@@ -48,8 +83,10 @@
       <div id="turn"></div>
       <div id="dice" title="Roll"></div>
       <div id="hint"></div>
+      <button id="takeover" class="cpu hidden" data-online="takeover">Let the computer play</button>
       <ul id="players"></ul>
       <ul id="log"></ul>
+      <div id="room-line" class="hidden"></div>
       <div class="row" style="margin:0">
         <button class="secondary" data-action="help">Help</button>
         <button data-action="menu">Menu</button>
@@ -63,8 +100,9 @@
       <h2>Game Over</h2>
       <ul id="standings"></ul>
       <div id="winner"></div>
+      <p id="again-hint" class="hidden">Waiting for the host to start another game...</p>
       <div class="row">
-        <button class="primary" data-action="start">Play Again</button>
+        <button class="primary" id="again" data-action="start">Play Again</button>
         <button class="secondary" data-action="menu">Main Menu</button>
       </div>
     </div>
@@ -73,6 +111,8 @@
   <script src="ludo/constants.js"></script>
   <script src="ludo/Game.js"></script>
   <script src="ludo/Board.js"></script>
+  <script src="firebase-config.js"></script>
   <script src="main.js"></script>
+  <script src="online.js"></script>
 </body>
 </html>

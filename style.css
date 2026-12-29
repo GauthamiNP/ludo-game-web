@@ -46,6 +46,19 @@ i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin
 #standings li { font-size: 20px; margin: 10px 0; }
 #winner { font-size: 28px; font-weight: 700; margin: 16px 0; }
 
+/* Online rooms */
+button.online { background: #c2570c; }
+button:disabled { opacity: .55; cursor: default; }
+#online { width: min(560px, 100vw); }
+#online label { display: block; margin: 12px auto; width: min(360px, 100%); text-align: left; font-size: 14px; }
+#online input { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; font: inherit; font-size: 16px;
+  color: #222; background: #fff; border: 0; border-radius: 8px; }
+#room-code { font-size: 26px; letter-spacing: 3px; margin-left: 8px; }
+#room-seats li { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: min(360px, 100%); min-height: 44px; margin: 8px auto; text-align: left; }
+#online-message { min-height: 22px; color: #ffd27a; }
+#room-line { text-align: center; font-size: 12px; color: #555; }
+
 /* Phones and small tablets */
 button, #dice, #board { touch-action: manipulation; }
 @media (max-width: 760px) and (orientation: portrait) {
